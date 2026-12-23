@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidIsoDate(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    // Pillar 2: Standalone validation blueprint for TrackerState
+    function isValidTrackerState(data, userId) {
+      return data.keys().hasOnly([
+        'ownerId',
+        'startDate',
+        'endDate',
+        'theme',
+        'viewMode',
+        'manualOverrides',
+        'notes',
+        'progress',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.ownerId is string
+      && data.ownerId.size() >= 1
+      && data.ownerId.size() <= 128
+      && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+      && data.ownerId == userId
+      && isValidIsoDate(data.startDate)
+      && isValidIsoDate(data.endDate)
+      && data.theme is string
+      && data.theme.size() <= 10
+      && data.theme in ['dark', 'light']
+      && data.viewMode is string
+      && data.viewMode.size() <= 10
+      && data.viewMode in ['days', 'weeks']
+      && data.manualOverrides is map
+      && data.manualOverrides.size() <= 400
+      && data.notes is map
+      && data.notes.size() <= 400
+      && data.progress is map
+      && data.progress.size() <= 20
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // Per-user synchronized tracker state document (/users/{userId}/tracker/state)
+    match /users/{userId}/tracker/{docId} {
+      // Single-document read strictly scoped to the verified owner
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(docId) && docId == 'state';
+
+      // No collection listing needed for single-document sync
+      allow list: if false;
+
+      // Create: strict full-key blueprint, server timestamps, verified owner
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidId(docId)
+        && docId == 'state'
+        && isValidTrackerState(incoming(), userId)
+        && incoming().keys().hasAll([
+          'ownerId',
+          'startDate',
+          'endDate',
+          'theme',
+          'viewMode',
+          'manualOverrides',
+          'notes',
+          'progress',
+          'createdAt',
+          'updatedAt'
+        ])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Update: validation blueprint + action-based affectedKeys() + immutable fields + server timestamp
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidId(docId)
+        && docId == 'state'
+        && isValidTrackerState(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update goal progress
+          incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'updatedAt'])
+          // Action: Update day completion override and/or journal note
+          || incoming().diff(existing()).affectedKeys().hasOnly(['manualOverrides', 'notes', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['manualOverrides', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt'])
+          // Action: Update theme or view mode preferences
+          || incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['viewMode', 'updatedAt'])
+          // Action: Update dates or reset defaults
+          || incoming().diff(existing()).affectedKeys().hasOnly(['startDate', 'manualOverrides', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['endDate', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['startDate', 'endDate', 'manualOverrides', 'updatedAt'])
+          // Action: Import JSON backup replacing tracker state fields
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'startDate',
+            'endDate',
+            'theme',
+            'viewMode',
+            'manualOverrides',
+            'notes',
+            'progress',
+            'updatedAt'
+          ])
+        );
+
+      // Delete: owner only
+      allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId) && isValidId(docId) && docId == 'state';
+    }
+  }
+}

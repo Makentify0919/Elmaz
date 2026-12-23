@@ -1,0 +1,6 @@
+{
+  "name": "ELMAS — 3 Айлық Мақсаттар",
+  "description": "Рамазан соңына дейінгі 3 айлық ELMAS мақсаттарын iPhone, iPad және ноутбукта нақты уақытта синхронды қадағалайтын қосымша.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

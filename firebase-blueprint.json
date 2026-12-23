@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "TrackerState": {
+      "title": "TrackerState",
+      "description": "Per-user ELMAS Ramadan 3-month countdown and goal tracking state synchronized across iPhone, iPad, and laptop.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the authenticated Google user who owns this tracker state.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD) for the start of the 3-month goal period.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD) for the end of Ramadan.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Selected visual theme mode.",
+          "enum": ["dark", "light"]
+        },
+        "viewMode": {
+          "type": "string",
+          "description": "Active circle grid mode.",
+          "enum": ["days", "weeks"]
+        },
+        "manualOverrides": {
+          "type": "object",
+          "description": "Map of zero-based day index strings to boolean completion overrides (max 400 entries)."
+        },
+        "notes": {
+          "type": "object",
+          "description": "Map of zero-based day index strings to short daily journal notes (max 400 entries)."
+        },
+        "progress": {
+          "type": "object",
+          "description": "Map of ELMAS goal IDs to numeric progress counts (max 20 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set once on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every modification."
+        }
+      },
+      "required": [
+        "ownerId",
+        "startDate",
+        "endDate",
+        "theme",
+        "viewMode",
+        "manualOverrides",
+        "notes",
+        "progress",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tracker/{docId}": {
+      "schema": { "$ref": "TrackerState" },
+      "description": "Stores each authenticated user's single synchronized tracker state document at docId 'state'."
+    }
+  }
+}

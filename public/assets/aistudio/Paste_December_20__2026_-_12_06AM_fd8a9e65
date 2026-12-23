@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 Айлық Мақсаттар — Рамазан соңына дейін (ELMAS)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0F10',
+            surface: '#131A1C',
+            surfaceLight: '#F4F3EE',
+            cardLight: '#FFFFFF',
+            emeraldBrand: '#10B981',
+            goldBrand: '#D97706',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .circle-node {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+    .circle-node:hover {
+      transform: scale(1.16);
+      z-index: 10;
+    }
+    .circle-node:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .today-pulse {
+      animation: pulse-ring 2.2s infinite;
+    }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .goal-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .goal-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-surfaceLight text-slate-800 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col items-center px-4 py-6 sm:py-10 selection:bg-emerald-500/30">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-5xl flex flex-col gap-6 sm:gap-8">
+
+    <!-- Top Header -->
+    <header class="flex items-start justify-between gap-4">
+      <div class="flex-1 min-w-0">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-semibold tracking-wider uppercase mb-2">
+          <span>✦</span>
+          <span>ELMAS деңгейі · 3 Ай</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
+          3 Айлық Мақсаттар — Рамазан соңына дейін
+        </h1>
+        <p id="dateRangeLabel" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          12 желтоқсан 2026 — 8 наурыз 2027 · 86 күн (Рамазан соңы)
+        </p>
+      </div>
+
+      <!-- Controls: Settings & Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="settingsToggleBtn"
+          title="Күндерді баптау"
+          class="p-2.5 rounded-full bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50 transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          title="Тақырыпты ауыстыру"
+          class="p-2.5 rounded-full bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50 transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings Panel -->
+    <div id="settingsPanel" class="hidden bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label for="startDateInput" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+            Басталу күні
+          </label>
+          <input
+            id="startDateInput"
+            type="date"
+            value="2026-12-12"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"
+          />
+        </div>
+        <div>
+          <label for="endDateInput" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+            Аяқталу күні (Рамазан соңы)
+          </label>
+          <input
+            id="endDateInput"
+            type="date"
+            value="2027-03-08"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"
+          />
+        </div>
+        <button
+          id="resetDefaultBtn"
+          class="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors h-[38px]"
+        >
+          Күндерді қалпына келтіру
+        </button>
+      </div>
+    </div>
+
+    <!-- Backup Toolbar (JSON Export / Import) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/80 rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <p id="cloudStatusText" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Бұлтқа қосылуда...</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Автосақтау белсенді · Қосымша JSON резервтік көшірмесі</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="exportJsonBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Экспорт (JSON)
+        </button>
+        <button
+          id="importJsonBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-obsidian text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/60 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
+          </svg>
+          Импорт (JSON)
+        </button>
+        <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+
+    <!-- Top Hero: Countdown Ring + Circle Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Hero Ring Card -->
+      <section class="lg:col-span-5 bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 shadow-sm flex flex-col items-center justify-between">
+        <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center my-2">
+          <svg class="w-full h-full" viewBox="0 0 220 220">
+            <circle class="stroke-slate-100 dark:stroke-slate-800" stroke-width="11" fill="transparent" r="96" cx="110" cy="110" />
+            <circle id="heroProgressRing" class="progress-ring__circle stroke-emerald-500" stroke-width="11" stroke-linecap="round" fill="transparent" r="96" cx="110" cy="110" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-medium">
+              Рамазан соңына
+            </span>
+            <span id="daysRemainingBig" class="text-6xl font-light tracking-tight leading-none mt-1 tabular-nums">
+              79
+            </span>
+            <span class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              күн қалды
+            </span>
+            <span id="heroPercentBadge" class="mt-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 tabular-nums">
+              8.1%
+            </span>
+          </div>
+        </div>
+
+        <div id="liveTimer" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono tabular-nums mb-4">
+          79к · 00с : 00м : 00с
+        </div>
+
+        <div class="w-full grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-center">
+          <div>
+            <div id="statPassed" class="text-xl font-semibold tabular-nums">7</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Өткен күн</div>
+          </div>
+          <div class="border-x border-slate-100 dark:border-slate-800/80">
+            <div id="statRemaining" class="text-xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">79</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Қалған күн</div>
+          </div>
+          <div>
+            <div id="statGoalsAvg" class="text-xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums">0%</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Жалпы орындау</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Circle Grid Card -->
+      <section class="lg:col-span-7 bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-obsidian border border-slate-200/60 dark:border-slate-800">
+            <button id="viewDaysBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-surface text-slate-900 dark:text-white shadow-sm">
+              Күндер (90)
+            </button>
+            <button id="viewWeeksBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-500 dark:text-slate-400">
+              Апталар (13)
+            </button>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Өтті</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border-2 border-emerald-500"></span>Бүгін</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border border-slate-300 dark:border-slate-700"></span>Қалды</span>
+          </div>
+        </div>
+
+        <div id="circlesGrid" class="grid grid-cols-10 gap-2 justify-items-center my-auto py-2">
+          <!-- Rendered by JS -->
+        </div>
+
+        <p class="text-[11px] text-slate-400 dark:text-slate-500 text-center mt-3">
+          Кез келген шеңберді басып, оны белгілеңіз немесе жазба қалдырыңыз
+        </p>
+      </section>
+    </div>
+
+    <!-- Goals Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight">
+          ELMAS мақсаттары
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          Әр мақсаттың жеке шеңбері және қалған күндерге шаққандағы тәуліктік қарқыны
+        </p>
+      </div>
+      <div class="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full self-start sm:self-auto">
+        Қалған уақыт: <span id="paceDaysBadge">79</span> күн
+      </div>
+    </div>
+
+    <!-- Individual Goal Tracker Cards Grid -->
+    <section id="goalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <!-- Goal cards injected by JS -->
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 dark:text-slate-600 py-4">
+      Аллаһ жеңілдігін берсін · Барлық нәтижелер осы құрылғыда автоматты сақталады
+    </footer>
+  </div>
+
+  <!-- Day Note Modal -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-2 mb-4">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-semibold">1-күн</h3>
+          <p id="modalDate" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">12 желтоқсан 2026</p>
+        </div>
+        <button id="closeModalBtn" class="p-1.5 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <button id="modalToggleDoneBtn" class="w-full py-2.5 px-4 rounded-xl text-sm font-medium border transition-all mb-4 flex items-center justify-center gap-2"></button>
+      <label for="modalNoteInput" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+        Күнделік жазбасы
+      </label>
+      <textarea id="modalNoteInput" rows="3" placeholder="Бүгінгі нәтиже немесе ниет..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500 resize-none"></textarea>
+      <div class="flex items-center justify-end gap-2 mt-4">
+        <button id="cancelModalBtn" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Жабу</button>
+        <button id="saveModalBtn" class="px-5 py-2 rounded-xl text-xs font-medium bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm">Сақтау</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium shadow-xl border transition-all duration-300"
+  >
+    <span id="toastIcon">✓</span>
+    <span id="toastMessage">Деректер сәтті жүктелді!</span>
+  </div>
+
+  <!-- Firebase Cloud Storage Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'elmas-ramadan-2027';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let isApplyingRemote = false;
+
+    const statusEl = document.getElementById('cloudStatusText');
+    function setCloudStatus(text, isError = false) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = isError
+        ? 'text-xs font-semibold text-rose-600 dark:text-rose-400'
+        : 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setCloudStatus('Барлық өзгерістер жергілікті сақталды ✓');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) {
+          setCloudStatus('Бұлтқа қосылу сәтсіз аяқталды', true);
+          return;
+        }
+
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tracker', 'state');
+
+        unsubscribeSnapshot = onSnapshot(
+          docRef,
+          (snap) => {
+            if (snap.exists()) {
+              const remoteData = snap.data();
+              if (remoteData && typeof remoteData === 'object') {
+                isApplyingRemote = true;
+                if (typeof window.__applyRemoteTrackerState === 'function') {
+                  window.__applyRemoteTrackerState(remoteData);
+                }
+                isApplyingRemote = false;
+              }
+            }
+            setCloudStatus('Барлық өзгерістер бұлтта сақталды ✓');
+          },
+          (err) => {
+            console.error('Firestore listen error:', err);
+            setCloudStatus('Бұлттық синхрондау қатесі', true);
+          }
+        );
+
+        window.__saveToCloud = async (dataToSave) => {
+          if (!currentUser || !db || isApplyingRemote) return;
+          try {
+            setCloudStatus('Сақталуда...');
+            await setDoc(docRef, {
+              ...dataToSave,
+              updatedAt: new Date().toISOString()
+            });
+            setCloudStatus('Барлық өзгерістер бұлтта сақталды ✓');
+          } catch (err) {
+            console.error('Firestore save error:', err);
+            setCloudStatus('Бұлтқа сақтау кезінде қате', true);
+          }
+        };
+      } catch (err) {
+        console.error('Cloud init error:', err);
+        setCloudStatus('Барлық өзгерістер жергілікті сақталды ✓');
+      }
+    }
+
+    initCloudSync();
+  </script>
+
+  <script>
+    const KZ_MONTHS = [
+      'қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым',
+      'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'
+    ];
+
+    // ELMAS Goal Definitions
+    const GOAL_DEFS = [
+      {
+        id: 'quran',
+        title: 'Құран (2 хатым)',
+        subtitle: '30 пара × 2 рет = 60 пара',
+        target: 1208,
+        unit: 'бет',
+        color: '#10B981', // emerald
+        steps: [1, 5, 10, 20]
+      },
+      {
+        id: 'meal',
+        title: 'Мағына (1 меал)',
+        subtitle: 'Құран мағынасын оқу',
+        target: 604,
+        unit: 'бет',
+        color: '#14B8A6', // teal
+        steps: [1, 5, 10]
+      },
+      {
+        id: 'ris',
+        title: 'RIS (Рисале-и Нұр)',
+        subtitle: '19. SÖZ, Risale-i Ahmediye, 31. Söz, 11. Lema, 2. Şua, 19. Mektubat',
+        target: 450,
+        unit: 'бет',
+        color: '#D97706', // amber/gold
+        steps: [1, 5, 10]
+      },
+      {
+        id: 'pir',
+        title: 'PIR',
+        subtitle: 'Sonsuz Nur 1 ve 2',
+        target: 500,
+        unit: 'бет',
+        color: '#EAB308', // yellow/gold
+        steps: [1, 5, 10]
+      },
+      {
+        id: 'tes',
+        title: 'TES (Тәсбих/Зікір)',
+        subtitle: 'Күнделікті тәсбих',
+        target: 120,
+        unit: 'рет',
+        color: '#10B981',
+        steps: [1, 5, 10]
+      },
+      {
+        id: 'oruc',
+        title: 'ORUC (Ораза)',
+        subtitle: '1 cevşen 19 sekine / 1 oruc',
+        target: 60,
+        unit: 'күн',
+        color: '#F59E0B',
+        steps: [1, 3, 5]
+      },
+      {
+        id: 'the',
+        title: 'THE (Тәһәжжүд)',
+        subtitle: 'Түнгі намаз',
+        target: 60,
+        unit: 'рет',
+        color: '#0D9488',
+        steps: [1, 3, 5]
+      },
+      {
+        id: 'itikaf',
+        title: 'ITIKAF (Итикаф)',
+        subtitle: 'Мешіт/үйдегі итикаф',
+        target: 24,
+        unit: 'сағат',
+        color: '#059669',
+        steps: [1, 2, 4]
+      },
+      {
+        id: 'mp3',
+        title: 'MP3 (Тыңдау)',
+        subtitle: 'Аудио дәрістер',
+        target: 1000,
+        unit: 'мин',
+        color: '#06B6D4',
+        steps: [10, 30, 60]
+      },
+      {
+        id: 'slvt',
+        title: 'SLVT (Салауат)',
+        subtitle: 'Пайғамбарға (с.ғ.с.) салауат',
+        target: 6000,
+        unit: 'рет',
+        color: '#D97706',
+        steps: [50, 100, 300]
+      },
+      {
+        id: 'dua',
+        title: 'SABAH AKSAM DUA',
+        subtitle: 'Таңғы-кешкі дұғалар',
+        target: 80,
+        unit: 'рет',
+        color: '#10B981',
+        steps: [1, 2, 5]
+      },
+      {
+        id: 'nmz',
+        title: 'Отбасылық намаз',
+        subtitle: 'Ailecek namaz (жамағатпен)',
+        target: 50,
+        unit: 'рет',
+        color: '#14B8A6',
+        steps: [1, 2, 5]
+      }
+    ];
+
+    const STORAGE_KEY = 'elmas_ramadan_tracker_2027_v1';
+
+    const DEFAULT_STATE = {
+      startDate: '2026-12-12',
+      endDate: '2027-03-08',
+      theme: 'dark',
+      viewMode: 'days',
+      manualOverrides: {},
+      notes: {},
+      progress: {} // { goalId: number }
+    };
+
+    let state = loadState();
+    let activeDayIndex = null;
+    let tempDoneState = false;
+
+    const HERO_RADIUS = 96;
+    const HERO_CIRC = 2 * Math.PI * HERO_RADIUS;
+    const heroRing = document.getElementById('heroProgressRing');
+    heroRing.style.strokeDasharray = `${HERO_CIRC} ${HERO_CIRC}`;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          manualOverrides: parsed.manualOverrides || {},
+          notes: parsed.notes || {},
+          progress: parsed.progress || {}
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (typeof window.__saveToCloud === 'function') {
+        window.__saveToCloud(state);
+      }
+    }
+
+    window.__applyRemoteTrackerState = function (remoteData) {
+      state = {
+        ...DEFAULT_STATE,
+        ...state,
+        startDate: (typeof remoteData.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(remoteData.startDate))
+          ? remoteData.startDate : state.startDate,
+        endDate: (typeof remoteData.endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(remoteData.endDate))
+          ? remoteData.endDate : state.endDate,
+        theme: (remoteData.theme === 'dark' || remoteData.theme === 'light')
+          ? remoteData.theme : state.theme,
+        viewMode: (remoteData.viewMode === 'days' || remoteData.viewMode === 'weeks')
+          ? remoteData.viewMode : state.viewMode,
+        manualOverrides: (remoteData.manualOverrides && typeof remoteData.manualOverrides === 'object')
+          ? remoteData.manualOverrides : {},
+        notes: (remoteData.notes && typeof remoteData.notes === 'object')
+          ? remoteData.notes : {},
+        progress: (remoteData.progress && typeof remoteData.progress === 'object')
+          ? remoteData.progress : {}
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      applyTheme();
+      updateCountdownSection();
+      updateGoalsGrid();
+      updateLiveTimer();
+    };
+
+    function parseLocalDate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return new Date(y, m - 1, d, 0, 0, 0, 0);
+    }
+
+    function addDays(dateObj, days) {
+      const d = new Date(dateObj);
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function formatDateKZ(dateObj) {
+      return `${dateObj.getDate()} ${KZ_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function getDaysMeta() {
+      const start = parseLocalDate(state.startDate);
+      const end = parseLocalDate(state.endDate);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const totalDays = Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)));
+      const elapsedDays = Math.max(0, Math.round((today - start) / (1000 * 60 * 60 * 24)));
+      const remainingDays = Math.max(0, Math.round((end - today) / (1000 * 60 * 60 * 24)));
+
+      return { start, end, today, totalDays, elapsedDays, remainingDays };
+    }
+
+    function isDayDone(index, autoElapsed) {
+      if (Object.prototype.hasOwnProperty.call(state.manualOverrides, index)) {
+        return Boolean(state.manualOverrides[index]);
+      }
+      return index < autoElapsed;
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function updateCountdownSection() {
+      const { start, end, totalDays, elapsedDays, remainingDays } = getDaysMeta();
+
+      document.getElementById('startDateInput').value = state.startDate;
+      document.getElementById('endDateInput').value = state.endDate;
+      document.getElementById('dateRangeLabel').textContent =
+        `${formatDateKZ(start)} — ${formatDateKZ(end)} · ${totalDays} күн (Рамазан соңы)`;
+
+      let passedCount = 0;
+      for (let i = 0; i < totalDays; i++) {
+        if (isDayDone(i, elapsedDays)) passedCount++;
+      }
+      const leftCount = Math.max(0, totalDays - passedCount);
+      const pct = Math.min(100, (passedCount / totalDays) * 100);
+
+      heroRing.style.strokeDashoffset = HERO_CIRC - (pct / 100) * HERO_CIRC;
+      document.getElementById('daysRemainingBig').textContent = leftCount;
+      document.getElementById('heroPercentBadge').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('statPassed').textContent = passedCount;
+      document.getElementById('statRemaining').textContent = leftCount;
+      document.getElementById('paceDaysBadge').textContent = Math.max(1, remainingDays);
+
+      // Update view toggle labels
+      const viewDaysBtn = document.getElementById('viewDaysBtn');
+      const viewWeeksBtn = document.getElementById('viewWeeksBtn');
+      const totalWeeks = Math.ceil(totalDays / 7);
+      viewDaysBtn.textContent = `Күндер (${totalDays})`;
+      viewWeeksBtn.textContent = `Апталар (${totalWeeks})`;
+
+      if (state.viewMode === 'days') {
+        viewDaysBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-surface text-slate-900 dark:text-white shadow-sm';
+        viewWeeksBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-500 dark:text-slate-400';
+      } else {
+        viewWeeksBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-surface text-slate-900 dark:text-white shadow-sm';
+        viewDaysBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-500 dark:text-slate-400';
+      }
+
+      renderCirclesGrid(start, totalDays, elapsedDays);
+    }
+
+    function renderCirclesGrid(start, totalDays, autoElapsed) {
+      const grid = document.getElementById('circlesGrid');
+      grid.innerHTML = '';
+
+      if (state.viewMode === 'days') {
+        grid.className = 'grid grid-cols-10 gap-1.5 sm:gap-2 justify-items-center my-auto py-2';
+        for (let i = 0; i < totalDays; i++) {
+          const done = isDayDone(i, autoElapsed);
+          const isToday = i === autoElapsed;
+          const hasNote = Boolean(state.notes[i] && state.notes[i].trim());
+          const dayDate = addDays(start, i);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `${i + 1}-күн · ${formatDateKZ(dayDate)}${hasNote ? '\n' + state.notes[i] : ''}`;
+          btn.textContent = i + 1;
+
+          let cls = 'circle-node relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[10px] font-medium select-none cursor-pointer ';
+          if (done) {
+            cls += 'bg-emerald-500/85 text-white border border-emerald-500';
+          } else if (isToday) {
+            cls += 'today-pulse bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-2 border-emerald-500 font-semibold';
+          } else {
+            cls += 'bg-transparent text-slate-400 dark:text-slate-600 border border-slate-300 dark:border-slate-700 hover:border-emerald-500/60';
+          }
+          btn.className = cls;
+
+          if (hasNote) {
+            const dot = document.createElement('span');
+            dot.className = 'absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-white dark:ring-surface';
+            btn.appendChild(dot);
+          }
+
+          btn.addEventListener('click', () => openDayModal(i));
+          grid.appendChild(btn);
+        }
+      } else {
+        grid.className = 'grid grid-cols-5 sm:grid-cols-7 gap-3 justify-items-center my-auto py-3';
+        const totalWeeks = Math.ceil(totalDays / 7);
+        for (let w = 0; w < totalWeeks; w++) {
+          const wStart = w * 7;
+          const wEnd = Math.min(totalDays - 1, wStart + 6);
+          const count = wEnd - wStart + 1;
+          let doneCount = 0;
+          for (let d = wStart; d <= wEnd; d++) {
+            if (isDayDone(d, autoElapsed)) doneCount++;
+          }
+          const isCurrent = autoElapsed >= wStart && autoElapsed <= wEnd;
+          const allDone = doneCount === count;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'circle-node w-12 h-12 rounded-full flex flex-col items-center justify-center text-xs font-semibold cursor-pointer ';
+          if (allDone) {
+            cls += 'bg-emerald-500 text-white border-2 border-emerald-500';
+          } else if (isCurrent || doneCount > 0) {
+            cls += 'today-pulse bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-2 border-emerald-500';
+          } else {
+            cls += 'bg-transparent text-slate-400 dark:text-slate-600 border-2 border-slate-300 dark:border-slate-700';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span>${w + 1}</span><span class="text-[9px] font-normal opacity-80">${doneCount}/${count}</span>`;
+          btn.addEventListener('click', () => openDayModal(isCurrent ? autoElapsed : wStart));
+          grid.appendChild(btn);
+        }
+      }
+    }
+
+    function updateGoalsGrid() {
+      const { remainingDays } = getDaysMeta();
+      const daysForPace = Math.max(1, remainingDays);
+      const grid = document.getElementById('goalsGrid');
+      grid.innerHTML = '';
+
+      const CARD_R = 40;
+      const CARD_CIRC = 2 * Math.PI * CARD_R;
+
+      let totalPctSum = 0;
+
+      GOAL_DEFS.forEach((goal) => {
+        const current = Math.max(0, Number(state.progress[goal.id]) || 0);
+        const pct = Math.min(100, (current / goal.target) * 100);
+        totalPctSum += pct;
+
+        const left = Math.max(0, goal.target - current);
+        const pace = left / daysForPace;
+        const paceText = left === 0
+          ? 'Мақсат орындалды 🎉'
+          : `~${pace < 10 ? pace.toFixed(1) : Math.ceil(pace)} ${goal.unit}/күн`;
+
+        const dashOffset = CARD_CIRC - (pct / 100) * CARD_CIRC;
+
+        const card = document.createElement('div');
+        card.className = 'goal-card bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="text-base font-semibold tracking-tight leading-snug">${goal.title}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2" title="${goal.subtitle}">${goal.subtitle}</p>
+            </div>
+            <!-- Small Circular SVG Progress Ring -->
+            <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 100 100">
+                <circle class="stroke-slate-100 dark:stroke-slate-800" stroke-width="8" fill="transparent" r="${CARD_R}" cx="50" cy="50" />
+                <circle
+                  class="progress-ring__circle"
+                  stroke="${goal.color}"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  fill="transparent"
+                  r="${CARD_R}"
+                  cx="50"
+                  cy="50"
+                  style="stroke-dasharray: ${CARD_CIRC}; stroke-dashoffset: ${dashOffset};"
+                />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-sm font-semibold tabular-nums">${pct.toFixed(0)}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <span class="font-medium tabular-nums">
+              <span class="text-slate-900 dark:text-white">${current}</span>
+              <span class="text-slate-400"> / ${goal.target} ${goal.unit}</span>
+            </span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-obsidian text-slate-600 dark:text-slate-300 tabular-nums">
+              ${paceText}
+            </span>
+          </div>
+
+          <!-- Quick Increment Buttons -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-goal="${goal.id}" data-delta="-1" class="goal-step-btn px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-obsidian text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="1 азайту">
+              −1
+            </button>
+            ${goal.steps.map(step => `
+              <button data-goal="${goal.id}" data-delta="${step}" class="goal-step-btn flex-1 px-2 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors tabular-nums">
+                +${step}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Custom Input -->
+          <div class="flex items-center gap-2">
+            <input
+              type="number"
+              min="1"
+              placeholder="Сан енгіз..."
+              data-input="${goal.id}"
+              class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-obsidian border border-slate-200 dark:border-slate-700/80 text-xs outline-none focus:border-emerald-500 tabular-nums"
+            />
+            <button
+              data-add="${goal.id}"
+              class="goal-add-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity shrink-0"
+            >
+              + Қосу
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Update overall goals average
+      const avg = GOAL_DEFS.length > 0 ? totalPctSum / GOAL_DEFS.length : 0;
+      document.getElementById('statGoalsAvg').textContent = `${avg.toFixed(0)}%`;
+
+      // Attach listeners for goal controls
+      grid.querySelectorAll('.goal-step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.goal;
+          const delta = Number(btn.dataset.delta);
+          adjustGoal(id, delta);
+        });
+      });
+
+      grid.querySelectorAll('.goal-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.add;
+          const input = grid.querySelector(`input[data-input="${id}"]`);
+          const val = parseInt(input.value, 10);
+          if (!isNaN(val) && val > 0) {
+            adjustGoal(id, val);
+            input.value = '';
+          }
+        });
+      });
+    }
+
+    function adjustGoal(id, delta) {
+      const def = GOAL_DEFS.find(g => g.id === id);
+      if (!def) return;
+      const current = Number(state.progress[id]) || 0;
+      const next = Math.max(0, Math.min(def.target, current + delta));
+      state.progress[id] = next;
+      saveState();
+      updateGoalsGrid();
+    }
+
+    function updateLiveTimer() {
+      const end = parseLocalDate(state.endDate);
+      const now = new Date();
+      let diffMs = end - now;
+
+      if (diffMs <= 0) {
+        document.getElementById('liveTimer').textContent = 'Рамазан айы аяқталды! Ораза айт қабыл болсын!';
+        return;
+      }
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      diffMs -= days * (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diffMs / (1000 * 60 * 60));
+      diffMs -= hours * (1000 * 60 * 60);
+      const mins = Math.floor(diffMs / (1000 * 60));
+      diffMs -= mins * (1000 * 60);
+      const secs = Math.floor(diffMs / 1000);
+      const pad = (n) => String(n).padStart(2, '0');
+
+      document.getElementById('liveTimer').textContent =
+        `${days}к · ${pad(hours)}с : ${pad(mins)}м : ${pad(secs)}с`;
+    }
+
+    // Modal handlers
+    const noteModal = document.getElementById('noteModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDate = document.getElementById('modalDate');
+    const modalNoteInput = document.getElementById('modalNoteInput');
+    const modalToggleDoneBtn = document.getElementById('modalToggleDoneBtn');
+
+    function openDayModal(index) {
+      activeDayIndex = index;
+      const { start, elapsedDays } = getDaysMeta();
+      const dayDate = addDays(start, index);
+      tempDoneState = isDayDone(index, elapsedDays);
+
+      modalTitle.textContent = `${index + 1}-күн`;
+      modalDate.textContent = formatDateKZ(dayDate);
+      modalNoteInput.value = state.notes[index] || '';
+      renderModalDoneBtn();
+      noteModal.classList.remove('hidden');
+      noteModal.classList.add('flex');
+    }
+
+    function renderModalDoneBtn() {
+      if (tempDoneState) {
+        modalToggleDoneBtn.className = 'w-full py-2.5 px-4 rounded-xl text-sm font-medium border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-4 flex items-center justify-center gap-2';
+        modalToggleDoneBtn.textContent = '✓ Аяқталды (басып өшіру)';
+      } else {
+        modalToggleDoneBtn.className = 'w-full py-2.5 px-4 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian text-slate-600 dark:text-slate-300 mb-4 flex items-center justify-center gap-2';
+        modalToggleDoneBtn.textContent = 'Аяқталды деп белгілеу';
+      }
+    }
+
+    function closeModal() {
+      noteModal.classList.add('hidden');
+      noteModal.classList.remove('flex');
+      activeDayIndex = null;
+    }
+
+    // Event Listeners
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById('settingsToggleBtn').addEventListener('click', () => {
+      document.getElementById('settingsPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('startDateInput').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.startDate = e.target.value;
+      state.manualOverrides = {};
+      saveState();
+      updateCountdownSection();
+      updateGoalsGrid();
+      updateLiveTimer();
+    });
+
+    document.getElementById('endDateInput').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.endDate = e.target.value;
+      saveState();
+      updateCountdownSection();
+      updateGoalsGrid();
+      updateLiveTimer();
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      state.startDate = DEFAULT_STATE.startDate;
+      state.endDate = DEFAULT_STATE.endDate;
+      state.manualOverrides = {};
+      saveState();
+      updateCountdownSection();
+      updateGoalsGrid();
+      updateLiveTimer();
+    });
+
+    document.getElementById('viewDaysBtn').addEventListener('click', () => {
+      state.viewMode = 'days';
+      saveState();
+      updateCountdownSection();
+    });
+
+    document.getElementById('viewWeeksBtn').addEventListener('click', () => {
+      state.viewMode = 'weeks';
+      saveState();
+      updateCountdownSection();
+    });
+
+    modalToggleDoneBtn.addEventListener('click', () => {
+      tempDoneState = !tempDoneState;
+      renderModalDoneBtn();
+    });
+
+    document.getElementById('saveModalBtn').addEventListener('click', () => {
+      if (activeDayIndex === null) return;
+      state.manualOverrides[activeDayIndex] = tempDoneState;
+      const trimmed = modalNoteInput.value.trim();
+      if (trimmed) state.notes[activeDayIndex] = trimmed;
+      else delete state.notes[activeDayIndex];
+      saveState();
+      updateCountdownSection();
+      closeModal();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    noteModal.addEventListener('click', (e) => {
+      if (e.target === noteModal) closeModal();
+    });
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastNotification');
+      const icon = document.getElementById('toastIcon');
+      const msg = document.getElementById('toastMessage');
+
+      msg.textContent = message;
+      if (type === 'error') {
+        icon.textContent = '⚠';
+        toast.className = 'fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium shadow-xl border bg-rose-50 dark:bg-rose-950/90 text-rose-700 dark:text-rose-200 border-rose-200 dark:border-rose-800';
+      } else {
+        icon.textContent = '✓';
+        toast.className = 'fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium shadow-xl border bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800';
+      }
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Export JSON Backup
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      try {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const filename = `elmas-backup-${yyyy}-${mm}-${dd}.json`;
+
+        const payload = {
+          app: 'ELMAS Ramadan 2027 Tracker',
+          version: 1,
+          exportedAt: now.toISOString(),
+          data: state
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        showToast(`Резервтік көшірме сақталды: ${filename}`, 'success');
+      } catch (err) {
+        showToast('Экспорттау кезінде қате пайда болды.', 'error');
+      }
+    });
+
+    // Import JSON Backup
+    const importJsonInput = document.getElementById('importJsonInput');
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      importJsonInput.value = '';
+      importJsonInput.click();
+    });
+
+    importJsonInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result));
+          const candidate = (parsed && typeof parsed === 'object' && parsed.data && typeof parsed.data === 'object')
+            ? parsed.data
+            : parsed;
+
+          if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+            throw new Error('Invalid structure');
+          }
+
+          // Basic validation for expected fields
+          const validStart = typeof candidate.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(candidate.startDate);
+          const validEnd = typeof candidate.endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(candidate.endDate);
+          const hasAnyKnownKey =
+            validStart ||
+            validEnd ||
+            (candidate.progress && typeof candidate.progress === 'object') ||
+            (candidate.manualOverrides && typeof candidate.manualOverrides === 'object') ||
+            (candidate.notes && typeof candidate.notes === 'object');
+
+          if (!hasAnyKnownKey) {
+            throw new Error('Missing expected keys');
+          }
+
+          state = {
+            ...DEFAULT_STATE,
+            ...state,
+            startDate: validStart ? candidate.startDate : state.startDate,
+            endDate: validEnd ? candidate.endDate : state.endDate,
+            theme: (candidate.theme === 'dark' || candidate.theme === 'light') ? candidate.theme : state.theme,
+            viewMode: (candidate.viewMode === 'days' || candidate.viewMode === 'weeks') ? candidate.viewMode : state.viewMode,
+            manualOverrides: (candidate.manualOverrides && typeof candidate.manualOverrides === 'object' && !Array.isArray(candidate.manualOverrides))
+              ? candidate.manualOverrides
+              : {},
+            notes: (candidate.notes && typeof candidate.notes === 'object' && !Array.isArray(candidate.notes))
+              ? candidate.notes
+              : {},
+            progress: (candidate.progress && typeof candidate.progress === 'object' && !Array.isArray(candidate.progress))
+              ? candidate.progress
+              : {}
+          };
+
+          saveState();
+          applyTheme();
+          updateCountdownSection();
+          updateGoalsGrid();
+          updateLiveTimer();
+          showToast('Деректер сәтті жүктелді!', 'success');
+        } catch (err) {
+          showToast('Қате: JSON файлы жарамсыз немесе бүлінген.', 'error');
+        }
+      };
+      reader.onerror = () => {
+        showToast('Файлды оқу кезінде қате пайда болды.', 'error');
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    // Init
+    applyTheme();
+    updateCountdownSection();
+    updateGoalsGrid();
+    updateLiveTimer();
+    setInterval(updateLiveTimer, 1000);
+  </script>
+</body>
+</html>
